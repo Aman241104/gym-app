@@ -33,12 +33,20 @@ const Navbar: React.FC = () => {
               </button>
             </div>
           ) : (
-            <button 
-              onClick={() => signIn()}
-              className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-1 rounded transition-colors"
-            >
-              Sign In
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => signIn("demo", { callbackUrl: "/" })}
+                className="bg-white text-gray-900 hover:bg-gray-200 px-4 py-1 rounded transition-colors font-medium"
+              >
+                Try demo
+              </button>
+              <button
+                onClick={() => signIn("github")}
+                className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-1 rounded transition-colors"
+              >
+                Sign In
+              </button>
+            </div>
           )}
         </div>
       </div>

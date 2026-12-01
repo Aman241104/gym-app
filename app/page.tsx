@@ -5,10 +5,12 @@ import Dashboard from '@/components/Dashboard';
 import Link from 'next/link';
 import { IWorkout } from '@/utils/stats';
 import { DashboardSkeleton } from '@/components/Skeletons';
+import { signIn, useSession } from 'next-auth/react';
 
 export default function Home() {
   const [workouts, setWorkouts] = useState<IWorkout[]>([]);
   const [loading, setLoading] = useState(true);
+  const { status } = useSession();
 
   useEffect(() => {
     const fetchWorkouts = async () => {
@@ -52,12 +54,21 @@ export default function Home() {
           <p className="text-gray-400 mb-8 max-w-sm mx-auto">
             Your fitness journey starts here. Log your first workout to see your progress and analytics!
           </p>
+          {status === 'unauthenticated' ? (
+            <button
+              onClick={() => signIn('demo', { callbackUrl: '/' })}
+              className="inline-block bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-full font-bold transition-all shadow-lg hover:shadow-blue-900/20"
+            >
+              Try the demo (sample data, no sign-up)
+            </button>
+          ) : (
           <Link 
-            href="/workout" 
-            className="inline-block bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-full font-bold transition-all shadow-lg hover:shadow-blue-900/20"
-          >
-            Start First Workout
-          </Link>
+              href="/workout" 
+              className="inline-block bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-full font-bold transition-all shadow-lg hover:shadow-blue-900/20"
+            >
+              Start First Workout
+            </Link>
+          )}
         </div>
       ) : (
         <Dashboard workouts={workouts} />
